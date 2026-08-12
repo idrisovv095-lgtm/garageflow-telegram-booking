@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Слоты — Booking Admin{% endblock %}
+{% block content %}
+<div class="heading"><div><p class="eyebrow">Расписание</p><h1>Слоты для записи</h1></div></div>
+<form class="form-card grid-form" method="post"><label>Услуга<select name="service_id" required>{% for service in services %}<option value="{{ service.id }}">{{ service.name }}</option>{% endfor %}</select></label><label>Дата и время<input type="datetime-local" name="starts_at" required></label><label>Мест<input type="number" name="capacity" value="1" min="1" max="100"></label><button class="primary">Добавить слот</button></form>
+<div class="cards">{% for slot in slots %}<article class="item-card"><div><h3>{{ slot.service.name }}</h3><p>{{ slot.starts_at.astimezone(timezone).strftime('%d.%m.%Y · %H:%M') }} · мест: {{ slot.capacity }}</p></div><form method="post" action="/admin/slots/{{ slot.id }}/toggle"><button class="{{ 'danger' if slot.is_active else 'secondary' }}">{{ 'Закрыть' if slot.is_active else 'Открыть' }}</button></form></article>{% else %}<p class="empty">Будущих слотов пока нет</p>{% endfor %}</div>
+{% endblock %}

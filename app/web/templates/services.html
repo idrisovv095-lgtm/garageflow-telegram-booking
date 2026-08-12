@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Услуги — Booking Admin{% endblock %}
+{% block content %}
+<div class="heading"><div><p class="eyebrow">Каталог</p><h1>Услуги</h1></div></div>
+<form class="form-card grid-form" method="post"><label>Название<input name="name" required></label><label>Длительность, мин.<input type="number" name="duration_minutes" value="60" min="5" required></label><label class="wide">Описание<input name="description"></label><button class="primary">Добавить услугу</button></form>
+<div class="cards">{% for service in services %}<article class="item-card"><div><h3>{{ service.name }}</h3><p>{{ service.description or 'Без описания' }} · {{ service.duration_minutes }} мин.</p></div><form method="post" action="/admin/services/{{ service.id }}/toggle"><button class="{{ 'danger' if service.is_active else 'secondary' }}">{{ 'Отключить' if service.is_active else 'Включить' }}</button></form></article>{% else %}<p class="empty">Добавьте первую услугу</p>{% endfor %}</div>
+{% endblock %}
+

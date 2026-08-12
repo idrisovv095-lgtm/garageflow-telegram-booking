@@ -1,0 +1,1 @@
+"""Telegram Booking Bot application."""

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GarageFlow{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/admin">
+      <span class="brand-mark">GF</span>
+      <span>Garage<em>Flow</em><small>Панель автосервиса</small></span>
+    </a>
+    <nav>
+      <a href="/admin">Записи</a>
+      <a href="/admin/services">Услуги</a>
+      <a href="/admin/slots">Расписание</a>
+      <form action="/logout" method="post"><button class="link">Выйти</button></form>
+    </nav>
+  </header>
+  <main class="container">{% block content %}{% endblock %}</main>
+</body>
+</html>
