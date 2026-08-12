@@ -8,6 +8,26 @@ GarageFlow — готовый сервис онлайн-записи клиен�
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
+## Интерфейс
+
+### Записи клиентов
+
+Статистика, фильтры, данные автомобиля и управление статусами работ.
+
+![Панель записей GarageFlow](docs/screenshots/bookings-dashboard.png)
+
+### Услуги автосервиса
+
+Добавление услуг, длительность работ и управление доступностью.
+
+![Каталог услуг GarageFlow](docs/screenshots/services-catalog.png)
+
+### Расписание
+
+Создание свободных слотов для каждой услуги и управление загрузкой сервиса.
+
+![Расписание GarageFlow](docs/screenshots/booking-slots.png)
+
 ## Что умеет проект
 
 ### Telegram-бот для клиента
