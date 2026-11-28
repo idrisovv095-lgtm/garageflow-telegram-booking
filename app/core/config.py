@@ -1,7 +1,7 @@
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,7 +17,15 @@ class Settings(BaseSettings):
     reminder_hours_before: int = Field(default=24, ge=1, le=168)
     web_host: str = "0.0.0.0"
     web_port: int = 8000
-
+@field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value):
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return value.replace("postgres://", "postgresql+asyncpg://", 1)
+            if value.startswith("postgresql://"):
+                return value.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return value
     @property
     def timezone(self) -> ZoneInfo:
         return ZoneInfo(self.app_timezone)
